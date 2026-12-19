@@ -5,76 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tabella di Calcolo Automatico</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 30px;
-            background-color: #f4f4f9;
-        }
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            max-width: 500px;
-            background-color: #fff;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        th, td {
-            border: 1px solid #ccc;
-            padding: 8px 12px;
-            text-align: left;
-        }
-        th {
-            background-color: #0056b3;
-            color: white;
-        }
-        input {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 5px;
-            font-size: 14px;
-            border: 1px solid #ccc;
-            border-radius: 3px;
-            text-align: right;
-        }
-        /* Stile per le celle calcolate automaticamente */
-        input[readonly] {
-            background-color: #e9ecef;
-            font-weight: bold;
-            color: #333;
-            border: 1px solid #adb5bd;
-        }
-        .totale-riga {
-            background-color: #d4edda;
-        }
-        .totale-riga input[readonly] {
-            background-color: #c3e6cb;
-            color: #155724;
-            font-size: 16px;
-        }
-        /* Stile per il pulsante email */
-        .btn-container {
-            margin-top: 20px;
-            max-width: 500px;
-        }
-        button#btnEmail {
-            width: 100%;
-            padding: 12px;
-            background-color: #0056b3;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
-            transition: background-color 0.2s;
-        }
-        button#btnEmail:hover:not(:disabled) {
-            background-color: #004494;
-        }
-        button#btnEmail:disabled {
-            background-color: #6c757d;
-            cursor: not-allowed;
-        }
+        
     </style>
 </head>
 <body>
@@ -87,29 +18,28 @@
             </tr>
         </thead>
         <tbody>
-            <tr><td>Parola 1</td><td><input type="text" inputmode="decimal" id="riga1" value="0"></td></tr>
-            <tr><td>Parola 2</td><td><input type="text" inputmode="decimal" id="riga2" value="0"></td></tr>
-            <tr><td>Parola 3</td><td><input type="text" inputmode="decimal" id="riga3" value="0" class="input-calc"></td></tr>
-            <tr><td>Parola 4</td><td><input type="text" inputmode="decimal" id="riga4" value="0" class="input-calc"></td></tr>
-            <tr><td>Parola 5 (fattore)</td><td><input type="text" inputmode="decimal" id="riga5" value="0" class="input-calc"></td></tr>
-            <tr><td>Parola 6 (fattore)</td><td><input type="text" inputmode="decimal" id="riga6" value="0" class="input-calc"></td></tr>
-            <tr><td>Parola 7</td><td><input type="text" inputmode="decimal" id="riga7" value="0"></td></tr>
-            <tr><td><strong>Parola 8 (Prodotto 5 × 6)</strong></td><td><input type="text" id="riga8" value="0" readonly></td></tr>
-            <tr><td>Parola 9</td><td><input type="text" inputmode="decimal" id="riga9" value="0"></td></tr>
-            <tr><td>Parola 10 (fattore)</td><td><input type="text" inputmode="decimal" id="riga10" value="0" class="input-calc"></td></tr>
-            <tr><td>Parola 11 (fattore)</td><td><input type="text" inputmode="decimal" id="riga11" value="0" class="input-calc"></td></tr>
-            <tr><td><strong>Parola 12 (Prodotto 10 × 11)</strong></td><td><input type="text" id="riga12" value="0" readonly></td></tr>
-            <tr><td>Parola 13</td><td><input type="text" inputmode="decimal" id="riga13" value="0"></td></tr>
-            <tr><td>Parola 14 (fattore)</td><td><input type="text" inputmode="decimal" id="riga14" value="0" class="input-calc"></td></tr>
-            <tr><td>Parola 15 (fattore)</td><td><input type="text" inputmode="decimal" id="riga15" value="0" class="input-calc"></td></tr>
-            <tr><td><strong>Parola 16 (Prodotto 14 × 15)</strong></td><td><input type="text" id="riga16" value="0" readonly></td></tr>
-            <tr><td>Parola 17</td><td><input type="text" inputmode="decimal" id="riga17" value="0" class="input-calc"></td></tr>
-            <tr><td>Parola 18</td><td><input type="text" inputmode="decimal" id="riga18" value="0" class="input-calc"></td></tr>
-            <tr><td>Parola 19</td><td><input type="text" inputmode="decimal" id="riga19" value="0" class="input-calc"></td></tr>
-            <tr><td>Parola 20</td><td><input type="text" inputmode="decimal" id="riga20" value="0" class="input-calc"></td></tr>
-            <tr><td>Parola 21</td><td><input type="text" inputmode="decimal" id="riga21" value="0" class="input-calc"></td></tr>
-            <tr><td>Parola 22</td><td><input type="text" inputmode="decimal" id="riga22" value="0"></td></tr>
-            <tr class="totale-riga"><td><strong>Parola 23 (Totale)</strong></td><td><input type="text" id="riga23" value="0" readonly></td></tr>
+            <tr><td>Nome cliente</td><td><input type="text" name="nomeCliente" id="riga1" value=""></td></tr>
+            <tr><td>Modello</td><td><input type="text" name="modello" id="riga2" value=""></td></tr>
+            <tr><td>Façcon</td><td><input type="text" inputmode="decimal" id="riga3" value="0" class="input-calc"></td></tr>
+            <tr><td>Spedizione capo finito</td><td><input type="text" inputmode="decimal" id="riga4" value="0" class="input-calc"></td></tr>
+            <tr><td>Tessuto 1</td><td><input type="text" name="tessuto1" id="riga5" value=""></td></tr>
+            <tr><td>Costo al MT</td><td><input type="text" inputmode="decimal" id="riga6" value="0" class="input-calc"></td></tr>
+            <tr><td>MT</td><td><input type="text" inputmode="decimal" id="riga7" value="0" class="input-calc"></td></tr>
+            <tr><td><strong>Costo Tessuto 1</strong></td><td><input type="text" id="riga8" value="0" readonly></td></tr>
+            <tr><td>Tessuto 2</td><td><input type="text" name="tessuto2" id="riga9" value=""></td></tr>
+            <tr><td>Costo al MT</td><td><input type="text" inputmode="decimal" id="riga10" value="0" class="input-calc"></td></tr>
+            <tr><td>MT</td><td><input type="text" inputmode="decimal" id="riga11" value="0" class="input-calc"></td></tr>
+            <tr><td><strong>Costo Tessuto 2</strong></td><td><input type="text" id="riga12" value="0" readonly></td></tr>
+            <tr><td>Tessuto 3</td><td><input type="text" name="tessuto3" id="riga13" value=""></td></tr>
+            <tr><td>Costo al MT</td><td><input type="text" inputmode="decimal" id="riga14" value="0" class="input-calc"></td></tr>
+            <tr><td>MT</td><td><input type="text" inputmode="decimal" id="riga15" value="0" class="input-calc"></td></tr>
+            <tr><td><strong>Costo Tessuto 3</strong></td><td><input type="text" id="riga16" value="0" readonly></td></tr>
+            <tr><td>ACCESSORI</td><td><input type="text" inputmode="decimal" id="riga17" value="0" class="input-calc"></td></tr>
+            <tr><td>Bottoni</td><td><input type="text" inputmode="decimal" id="riga18" value="0" class="input-calc"></td></tr>
+            <tr><td>Etichette</td><td><input type="text" inputmode="decimal" id="riga19" value="0" class="input-calc"></td></tr>
+            <tr><td>Altro</td><td><input type="text" inputmode="decimal" id="riga20" value="0" class="input-calc"></td></tr>
+            <tr><td>Spedizione materiale</td><td><input type="text" inputmode="decimal" id="riga21" value="0" class="input-calc"></td></tr>
+            <tr class="totale-riga"><td><strong>TOT Capo</strong></td><td><input type="text" name="costo" id="riga22" value="0" readonly></td></tr>
         </tbody>
     </table>
 
@@ -117,100 +47,7 @@
         <button id="btnEmail" onclick="inviaEmail()">Invia copia via email</button>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/emailjs.min.js"></script>
-    <script>
-        emailjs.init({
-            publicKey: "LA_TUA_PUBLIC_KEY"
-        });
-
-        // Legge il numero gestendo sia il punto che la virgola
-        function getVal(id) {
-            const raw = document.getElementById(id).value.replace(',', '.');
-            const val = parseFloat(raw);
-            return isNaN(val) ? 0 : val;
-        }
-
-        // Formatta il risultato evitando decimali sporchi
-        function formatta(num) {
-            return Number.isInteger(num) ? num : parseFloat(num.toFixed(4));
-        }
-
-        // Funzione principale di calcolo
-        function calcola() {
-            const prod8 = getVal('riga5') * getVal('riga6');
-            document.getElementById('riga8').value = formatta(prod8);
-
-            const prod12 = getVal('riga10') * getVal('riga11');
-            document.getElementById('riga12').value = formatta(prod12);
-
-            const prod16 = getVal('riga14') * getVal('riga15');
-            document.getElementById('riga16').value = formatta(prod16);
-
-            const totale = getVal('riga3') + 
-                           getVal('riga4') + 
-                           prod8 + 
-                           prod12 + 
-                           prod16 + 
-                           getVal('riga17') + 
-                           getVal('riga18') + 
-                           getVal('riga19') + 
-                           getVal('riga20') + 
-                           getVal('riga21');
-
-            document.getElementById('riga23').value = formatta(totale);
-        }
-
-        // Attiva il ricalcolo istantaneo su qualsiasi inserimento
-        const inputs = document.querySelectorAll('.input-calc');
-        inputs.forEach(input => {
-            ['input', 'keyup', 'change'].forEach(evento => {
-                input.addEventListener(evento, calcola);
-            });
-            input.addEventListener('focus', function() {
-                this.select();
-            });
-        });
-
-        // Funzione per inviare i dati della tabella tramite EmailJS
-        async function inviaEmail() {
-            const btn = document.getElementById("btnEmail");
-            const destinatario = "prpetrignani@gmail.com";
-            const oggetto = "Copia Tabella di Calcolo";
-
-            let corpo = "Riepilogo dei valori della tabella:\n\n";
-            const righe = document.querySelectorAll("#tabellaCalcolo tbody tr");
-
-            righe.forEach(riga => {
-                const etichetta = riga.cells[0].innerText.trim();
-                const valore = riga.cells[1].querySelector("input").value;
-                corpo += `${etichetta}: ${valore}\n`;
-            });
-
-            const parametriTemplate = {
-                to_email: destinatario,
-                subject: oggetto,
-                tabella_riepilogo: corpo
-            };
-
-            btn.disabled = true;
-            btn.textContent = "Invio in corso...";
-
-            try {
-                await emailjs.send(
-                    "IL_TUO_SERVICE_ID",
-                    "IL_TUO_TEMPLATE_ID",
-                    parametriTemplate
-                );
-                alert("Email inviata con successo a " + destinatario);
-            } catch (errore) {
-                console.error("Errore invio EmailJS:", errore);
-                alert("Si è verificato un errore durante l'invio dell'email.");
-            } finally {
-                btn.disabled = false;
-                btn.textContent = "Invia copia via email";
-            }
-        }
-    </script>
+    <script src="script/script.js"></script>
 
 </body>
 </html>

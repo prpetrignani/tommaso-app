@@ -1,0 +1,82 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 30px;
+    background-color: #f4f4f9;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 500px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+th,
+td {
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #0056b3;
+    color: white;
+}
+
+input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    text-align: right;
+}
+
+/* Stile per le celle calcolate automaticamente */
+input[readonly] {
+    background-color: #e9ecef;
+    font-weight: bold;
+    color: #333;
+    border: 1px solid #adb5bd;
+}
+
+.totale-riga {
+    background-color: #d4edda;
+}
+
+.totale-riga input[readonly] {
+    background-color: #c3e6cb;
+    color: #155724;
+    font-size: 16px;
+}
+
+/* Stile per il pulsante email */
+.btn-container {
+    margin-top: 20px;
+    max-width: 500px;
+}
+
+button#btnEmail {
+    width: 100%;
+    padding: 12px;
+    background-color: #0056b3;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.2s;
+}
+
+button#btnEmail:hover:not(:disabled) {
+    background-color: #004494;
+}
+
+button#btnEmail:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
